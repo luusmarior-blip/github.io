@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Adivina el Número Binario</title>
+
+    <style>
+        body {
+            background-image: url(juegosindex.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding-top:80px;
+            font-weight: bold;
+            background-attachment: fixed;
+
+        }
+
+        .binario {
+            font-size: 40px;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            width: 150px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00ff00;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .resultado {
+            font-size: 35px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Adivina el Número Binario</h1>
+
+    <!-- Aquí se muestra el número binario secreto -->
+    <div id="binario" class="binario"></div>
+
+    <input type="number" id="respuesta" placeholder="Tu respuesta en decimal">
+    <button onclick="checkAnswer()">Comprobar</button>
+
+    <!-- Aquí se muestra 0 o 1 -->
+    <div id="resultado" class="resultado"></div>
+
+    <script>
+        // Número secreto en decimal
+        let numeroSecreto;
+
+        // 🔹 Genera número aleatorio entre dos valores
+        function getRandomNumber(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // 🔹 Convierte decimal → binario
+        function decimalToBinary(num) {
+            return num.toString(2);
+        }
+
+        // 🔹 Función principal: inicia una nueva ronda
+        function startGame() {
+            numeroSecreto = getRandomNumber(1, 63);  // número entre 1 y 63
+            document.getElementById("binario").textContent =
+                decimalToBinary(numeroSecreto);      // se muestra en binario
+            document.getElementById("resultado").textContent = "";
+            document.getElementById("respuesta").value = "";
+        }
+
+        // 🔹 Verifica si el usuario adivinó
+        function checkAnswer() {
+            const respuesta = parseInt(document.getElementById("respuesta").value);
+
+            if (respuesta === numeroSecreto) {
+                document.getElementById("resultado").textContent = "1 (Correcto)";
+            } else {
+                document.getElementById("resultado").textContent = "0 (Incorrecto)";
+            }
+
+            // Después de 2 segundos se inicia otra ronda
+            setTimeout(startGame, 2000);
+        }
+
+        // Iniciar el juego al cargar
+        startGame();
+    </script>
+
+</body>
+</html>

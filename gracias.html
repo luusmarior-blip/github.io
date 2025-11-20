@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Gracias!</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #008cff, #00b7ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      animation: fadeIn 0.8s ease;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------------- ROBOT ---------------- */
+    .robot-container {
+      position: relative;
+      width: 150px;
+      margin: 0 auto 25px auto;
+    }
+
+    .robot {
+      width: 120px;
+      height: 180px;
+      position: relative;
+      animation: jump 1.2s infinite ease-in-out;
+    }
+
+    @keyframes jump {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Texto junto al robot */
+    .robot-text {
+      position: absolute;
+      right: -85px;
+      top: 40%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffffff;
+      opacity: 0.9;
+      animation: floatText 1.2s infinite ease-in-out;
+    }
+
+    @keyframes floatText {
+      0% { transform: translateY(-50%); }
+      50% { transform: translateY(-65%); }
+      100% { transform: translateY(-50%); }
+    }
+
+    /* ---------------- PISO ANIMADO ---------------- */
+    .floor {
+      width: 80px;
+      height: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 50%;
+      margin: 0 auto;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      right: 0;
+      animation: squash 1.2s infinite ease-in-out;
+    }
+
+    @keyframes squash {
+      0% { transform: scaleX(1); opacity: 0.5; }
+      50% { transform: scaleX(0.6); opacity: 0.3; }
+      100% { transform: scaleX(1); opacity: 0.5; }
+    }
+
+    /* Cabeza */
+    .head {
+      width: 80px;
+      height: 70px;
+      background: #fff;
+      border-radius: 12px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Ojos */
+    .eye {
+      width: 12px;
+      height: 12px;
+      background: #008cff;
+      border-radius: 50%;
+      position: absolute;
+      top: 20px;
+      animation: blink 3s infinite;
+    }
+
+    .eye.left { left: 18px; }
+    .eye.right { right: 18px; }
+
+    @keyframes blink {
+      0%, 98%, 100% { height: 12px; }
+      99% { height: 2px; }
+    }
+
+    /* Boca */
+    .mouth {
+      width: 35px;
+      height: 8px;
+      background: #ff4d4d;
+      border-radius: 4px;
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Cuerpo */
+    .body {
+      width: 70px;
+      height: 80px;
+      background: #fff;
+      margin: 10px auto;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    /* Piernas */
+    .leg {
+      width: 16px;
+      height: 40px;
+      background: #fff;
+      border-radius: 5px;
+      position: absolute;
+      bottom: -40px;
+    }
+    .leg.left { left: 10px; }
+    .leg.right { right: 10px; }
+
+    /* Brazos */
+    .arm {
+      width: 16px;
+      height: 45px;
+      background: #fff;
+      border-radius: 5px;
+      position: absolute;
+      top: 10px;
+      transform-origin: top center;
+    }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(20deg); }
+    }
+
+    .arm.left {
+      left: -18px;
+      animation: swing 1s infinite ease-in-out;
+    }
+
+    .arm.right {
+      right: -18px;
+      animation: swing 1s infinite ease-in-out reverse;
+    }
+
+    a {
+      text-decoration: none;
+      color: #fff;
+      background: #006ad1;
+      padding: 12px 20px;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    a:hover {
+      background: #004e9c;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+
+    <div class="robot-container">
+
+      <div class="robot-text">creado by luisxRP</div>
+
+      <div class="robot">
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth"></div>
+        </div>
+
+        <div class="body">
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+      </div>
+
+      <div class="floor"></div>
+    </div>
+
+    <h1>¡Gracias!</h1>
+    <p>Tu mensaje ha sido enviado correctamente.<br>Pronto te responderé.</p>
+    <a href="index.html">Volver al inicio</a>
+  </div>
+</body>
+</html>
